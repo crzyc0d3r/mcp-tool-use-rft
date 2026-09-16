@@ -1,0 +1,15 @@
+# The trainer itself runs on the standard library only - no numpy, no torch,
+# no GPU. That is deliberate: the point is to see the GRPO update work.
+#
+# Development:
+pytest>=7.4
+
+# Optional, only if you swap MockMCPServer for RemoteMCPServer and train
+# against a live MCP endpoint:
+# mcp>=1.2
+#
+# Optional, only if you replace the tabular policy with a real LoRA-tuned
+# transformer (see "Scaling this up" in the README):
+# openpipe-art>=0.4
+# vllm>=0.6
+# unsloth>=2024.11

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Training artifacts
+checkpoints/
+runs/
+*.jsonl
+*.log
+
+# Never commit judge credentials
+.env
+.env.*
