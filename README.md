@@ -1,4 +1,4 @@
-# mcp-tool-use-rft
+# Reinforcement fine-tuning for MCP tool use
 
 Reinforcement fine-tuning for agent **tool use**: point it at an MCP server, and it
 generates its own tasks, rolls out groups of attempts, scores them **relatively** with a
@@ -65,29 +65,7 @@ updates — there is a test asserting exactly that.
 
 ## How it works
 
-```mermaid
-flowchart TB
-    subgraph client["CLIENT  (your agent code)"]
-        TASKS["tasks.py<br/>generate tasks<br/>from advertised tools"]
-        LOOP["rollout.py<br/>agent loop"]
-        MCP["mcp_server.py<br/>MCP tools"]
-        JUDGE["ruler.py<br/>rank the group"]
-    end
-
-    subgraph backend["BACKEND  (inference + training)"]
-        INF["InferenceBackend<br/>samples completions"]
-        GRPO["grpo.py<br/>normalise + clipped update"]
-        CKPT[("checkpoint")]
-    end
-
-    TASKS --> LOOP
-    INF -->|"1. sample N completions"| LOOP
-    LOOP <-->|"2. tool calls / results"| MCP
-    LOOP -->|"3. trajectories"| JUDGE
-    JUDGE -->|"4. relative scores"| GRPO
-    GRPO -->|"5. update policy"| CKPT
-    CKPT -->|"6. hot-reload"| INF
-```
+![Reinforcement fine-tuning for MCP tool use workflow from tasks.py to mcp_server.py](docs/architecture.svg)
 
 One pass round that loop is one training step, and step 6 is why the next batch of
 trajectories is drawn from a slightly better agent than the last one.
@@ -148,13 +126,13 @@ group sampling, relative scoring, the clipped objective, the KL anchor, checkpoi
 ## Running it
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 
 python train.py                       # train against the bundled mock server
 python train.py --steps 100 --group-size 16
 python train.py --judge llm           # use a real judge model (see below)
 
-pytest -q                             # component + end-to-end tests
+python -m pytest -q                             # component + end-to-end tests
 ```
 
 Useful flags: `--group-size` (completions per task — larger groups give a lower-variance

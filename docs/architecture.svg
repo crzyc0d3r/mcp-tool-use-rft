@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="699" height="1079" viewBox="0 0 699 1079" role="img" aria-labelledby="title description">
+  <title id="title">Reinforcement fine-tuning for MCP tool use workflow from tasks.py to mcp_server.py</title>
+  <desc id="description">tasks.py generate tasks from advertised tools → rollout.py agent loop. InferenceBackend samples completions → rollout.py agent loop (1. sample N completions). rollout.py agent loop ↔ mcp_server.py MCP tools (2. tool calls / results). rollout.py agent loop → ruler.py rank the group (3. trajectories). ruler.py rank the group → grpo.py normalise + clipped update (4. relative scores). grpo.py normalise + clipped update → checkpoint (5. update policy). checkpoint → InferenceBackend samples completions (6. hot-reload).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-loop" class="glyph"><path d="M5 20a19 19 0 0 1 35-7l2 4m0-12v12H30m13 11a19 19 0 0 1-35 7l-2-4m0 12V31h12"/></g>
+    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+  </defs>
+  <rect x="1" y="1" width="697" height="1077" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="8" y="8" width="475" height="464" rx="17"/>
+    <rect class="panel" x="199" y="526" width="309" height="493" rx="17"/>
+    <g class="gray"><path d="M328,169.46 C328,180 328,191.17 328,201.79" class="edge-bg"/><path d="M328,169.46 C328,180 328,191.17 328,201.79" class="edge"/><polygon class="arrow" points="331.61,201.6 328,211.9 324.4,201.6"/></g>
+    <g class="gray"><path d="M457.07,922.55 C467.31,916.09 476.89,908.61 485,900 515.66,867.42 521,850.73 521,806 521,413 521,413 521,413 521,367.18 520.73,348.06 489,315 472.25,297.55 449.96,285.13 427.32,276.31" class="edge-bg"/><path d="M457.07,922.55 C467.31,916.09 476.89,908.61 485,900 515.66,867.42 521,850.73 521,806 521,413 521,413 521,413 521,367.18 520.73,348.06 489,315 472.25,297.55 449.96,285.13 427.32,276.31" class="edge"/><polygon class="arrow" points="426.17,279.73 417.69,272.85 428.6,272.94"/></g>
+    <g class="gray"><path d="M228.58,269.28 C199.62,278.06 170.33,292.2 150,315 138.6,327.78 132.86,345.22 130.12,361.85" class="edge-bg"/><path d="M228.58,269.28 C199.62,278.06 170.33,292.2 150,315 138.6,327.78 132.86,345.22 130.12,361.85" class="edge"/><polygon class="arrow" points="133.75,361.81 128.93,371.6 126.59,360.94"/><polygon class="arrow" points="227.6,265.81 238.48,266.55 229.51,272.76"/></g>
+    <g class="gray"><path d="M335.58,292.44 C339.77,313.12 345.04,339.12 349.61,361.67" class="edge-bg"/><path d="M335.58,292.44 C339.77,313.12 345.04,339.12 349.61,361.67" class="edge"/><polygon class="arrow" points="353.12,360.88 351.63,371.69 346.06,362.31"/></g>
+    <g class="gray"><path d="M347.78,452.45 C345.38,461.38 343.23,470.95 342,480 337.84,510.63 337.57,544.95 338.56,573.63" class="edge-bg"/><path d="M347.78,452.45 C345.38,461.38 343.23,470.95 342,480 337.84,510.63 337.57,544.95 338.56,573.63" class="edge"/><polygon class="arrow" points="342.15,573.26 338.99,583.7 334.95,573.56"/></g>
+    <g class="gray"><path d="M342.12,687.26 C341.72,709.13 341.25,734.84 340.86,756.56" class="edge-bg"/><path d="M342.12,687.26 C341.72,709.13 341.25,734.84 340.86,756.56" class="edge"/><polygon class="arrow" points="344.47,756.35 340.68,766.58 337.26,756.22"/></g>
+    <g class="gray"><path d="M342.82,839.41 C344.53,859.61 346.73,885.77 348.66,908.56" class="edge-bg"/><path d="M342.82,839.41 C344.53,859.61 346.73,885.77 348.66,908.56" class="edge"/><polygon class="arrow" points="352.24,908.11 349.51,918.67 345.05,908.71"/></g>
+    <rect fill="var(--cluster)" x="124.5" y="11.99" width="242" height="34" rx="8"/><text x="245.5" y="34.59" class="head">CLIENT (your agent code)</text>
+    <rect fill="var(--cluster)" x="207" y="530" width="293" height="34" rx="8"/><text x="353.5" y="552.6" class="head">BACKEND (inference + training)</text>
+    <g class="ink"><rect class="node" x="197" y="69.99" width="262" height="99" rx="14"/><circle class="well" cx="228" cy="119.49" r="20"/><use xlink:href="#i-pen" transform="translate(214.8,106.29) scale(.55)"/><text x="349" y="102.49" class="main">tasks.py</text><text x="349" y="125.49" class="sub">generate tasks</text><text x="349" y="148.49" class="sub">from advertised tools</text></g>
+    <g class="blue"><rect class="node" x="242.5" y="216" width="171" height="76" rx="14"/><circle class="well" cx="273.5" cy="254" r="20"/><use xlink:href="#i-code" transform="translate(260.3,240.8) scale(.55)"/><text x="349" y="248.5" class="main">rollout.py</text><text x="349" y="271.5" class="sub">agent loop</text></g>
+    <g class="ink"><rect class="node" x="28.5" y="376" width="201" height="76" rx="14"/><circle class="well" cx="59.5" cy="414" r="20"/><use xlink:href="#i-code" transform="translate(46.3,400.8) scale(.55)"/><text x="150" y="408.5" class="main">mcp_server.py</text><text x="150" y="431.5" class="sub">MCP tools</text></g>
+    <g class="blue"><rect class="node" x="257" y="376" width="206" height="76" rx="14"/><circle class="well" cx="288" cy="414" r="20"/><use xlink:href="#i-code" transform="translate(274.8,400.8) scale(.55)"/><text x="381" y="408.5" class="main">ruler.py</text><text x="381" y="431.5" class="sub">rank the group</text></g>
+    <g class="green"><rect class="node" x="223.5" y="923" width="259" height="76" rx="14"/><circle class="well" cx="254.5" cy="961" r="20"/><use xlink:href="#i-grid" transform="translate(241.3,947.8) scale(.55)"/><text x="374" y="955.5" class="main">InferenceBackend</text><text x="374" y="978.5" class="sub">samples completions</text></g>
+    <g class="violet"><rect class="node" x="218.5" y="588" width="249" height="99" rx="14"/><circle class="well" cx="249.5" cy="637.5" r="20"/><use xlink:href="#i-loop" transform="translate(236.3,624.3) scale(.55)"/><text x="364" y="620.5" class="main">grpo.py</text><text x="364" y="643.5" class="sub">normalise + clipped</text><text x="364" y="666.5" class="sub">update</text></g>
+    <g class="green"><rect class="node" x="254" y="771" width="172" height="68" rx="14"/><circle class="well" cx="285" cy="805" r="20"/><use xlink:href="#i-db" transform="translate(271.8,791.8) scale(.55)"/><text x="361" y="811" class="main">checkpoint</text></g>
+    <g class="gray"><rect class="pill" x="525" y="612" width="118" height="51" rx="10"/><text x="584" y="632.6" class="badge">1. sample N</text><text x="584" y="653.6" class="badge">completions</text></g>
+    <g class="gray"><rect class="pill" x="154" y="319" width="176" height="30" rx="10"/><text x="242" y="339.6" class="badge">2. tool calls / results</text></g>
+    <g class="gray"><rect class="pill" x="351.81" y="319" width="127" height="30" rx="10"/><text x="415.31" y="339.6" class="badge">3. trajectories</text></g>
+    <g class="gray"><rect class="pill" x="346" y="484" width="151" height="30" rx="10"/><text x="421.5" y="504.6" class="badge">4. relative scores</text></g>
+    <g class="gray"><rect class="pill" x="345.68" y="714" width="146" height="30" rx="10"/><text x="418.68" y="734.6" class="badge">5. update policy</text></g>
+    <g class="gray"><rect class="pill" x="351.66" y="866" width="123" height="30" rx="10"/><text x="413.16" y="886.6" class="badge">6. hot-reload</text></g>
+  </g>
+</svg>
